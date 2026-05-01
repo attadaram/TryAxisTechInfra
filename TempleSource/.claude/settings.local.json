@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(Get-ChildItem -Path \"C:\\\\TryAxisTechInfra\\\\SRRPPortal\" -Recurse -Force | ForEach-Object { $_.FullName.Substring\\(\"C:\\\\TryAxisTechInfra\\\\SRRPPortal\\\\\".Length\\) } | Sort-Object)",
+      "PowerShell(Get-ChildItem -Path \"C:\\\\TryAxisTechInfra\\\\SRRPPortal\" -Force | Where-Object { -not $_.PSIsContainer } | Select-Object Name, FullName)"
+    ]
+  }
+}

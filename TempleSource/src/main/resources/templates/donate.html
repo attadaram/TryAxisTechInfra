@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title th:text="${pageTitle}">Donate – SRRP</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"/>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" th:href="@{/css/devotional.css}"/>
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: topbar}"></div>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<div class="page-header">
+    <div class="container-fluid px-4">
+        <h1 class="page-header-title">Donate &amp; Support</h1>
+        <nav aria-label="breadcrumb"><ol class="breadcrumb mb-0">
+            <li class="breadcrumb-item"><a th:href="@{/}" class="text-warning">Home</a></li>
+            <li class="breadcrumb-item active text-white-50">Donate</li>
+        </ol></nav>
+    </div>
+</div>
+
+<!-- Success Banner -->
+<div th:if="${success}" class="alert alert-success alert-dismissible fade show m-0 rounded-0 text-center" role="alert">
+    <i class="bi bi-check-circle-fill me-2"></i>
+    <strong>Thank you for your generous donation!</strong> Your contribution helps serve our community.
+    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+</div>
+
+<section class="py-5" style="background:var(--srrp-cream)">
+    <div class="container-fluid px-4">
+
+        <!-- Tabs -->
+        <ul class="nav nav-tabs srrp-tabs mb-4" id="donateTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#general" type="button">
+                    <i class="bi bi-heart-fill me-2"></i>General Donation
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#seva" type="button">
+                    <i class="bi bi-flower2 me-2"></i>Sponsor a Seva
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#recurring" type="button">
+                    <i class="bi bi-arrow-repeat me-2"></i>Recurring Donation
+                </button>
+            </li>
+        </ul>
+
+        <div class="tab-content" id="donateTabContent">
+
+            <!-- General Donation -->
+            <div class="tab-pane fade show active" id="general">
+                <div class="row g-4">
+                    <div class="col-lg-7">
+                        <div class="auth-card p-4">
+                            <h5 class="fw-bold mb-4">Choose Donation Amount</h5>
+                            <form th:action="@{/donate/general}" method="post">
+                                <div class="d-flex flex-wrap gap-2 mb-3">
+                                    <button th:each="amt : ${presetAmounts}" type="button"
+                                            th:text="'$' + ${amt}"
+                                            class="btn btn-outline-warning donate-amount-btn rounded-pill px-3">$51</button>
+                                    <button type="button" class="btn btn-outline-secondary rounded-pill px-3 donate-amount-btn" onclick="document.getElementById('customAmt').focus()">Custom</button>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold">Amount (USD)</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-warning fw-bold">$</span>
+                                        <input type="number" id="customAmt" name="amount" class="form-control srrp-input" placeholder="Enter amount" min="1"/>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold">Donation Purpose</label>
+                                    <select class="form-select srrp-input" name="purpose">
+                                        <option>General Temple Fund</option>
+                                        <option>Annadanam (Free Food)</option>
+                                        <option>Veda Pathashala Education</option>
+                                        <option>Temple Construction</option>
+                                        <option>Festival Celebrations</option>
+                                    </select>
+                                </div>
+                                <div class="row g-3 mb-3">
+                                    <div class="col-sm-6">
+                                        <label class="form-label fw-semibold">Full Name</label>
+                                        <input type="text" class="form-control srrp-input" placeholder="Your name" name="name"/>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <label class="form-label fw-semibold">Email</label>
+                                        <input type="email" class="form-control srrp-input" placeholder="your@email.com" name="email"/>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold">In Honor / Memory Of (Optional)</label>
+                                    <input type="text" class="form-control srrp-input" placeholder="Name of person to honor"/>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold">Payment Method</label>
+                                    <div class="row g-2">
+                                        <div class="col-6"><label class="payment-option-label w-100 p-2 text-center rounded border">
+                                            <input type="radio" name="payment" value="paypal" class="me-1"/> PayPal</label></div>
+                                        <div class="col-6"><label class="payment-option-label w-100 p-2 text-center rounded border">
+                                            <input type="radio" name="payment" value="card" class="me-1"/> Credit Card</label></div>
+                                        <div class="col-6"><label class="payment-option-label w-100 p-2 text-center rounded border">
+                                            <input type="radio" name="payment" value="zelle" class="me-1"/> Zelle</label></div>
+                                        <div class="col-6"><label class="payment-option-label w-100 p-2 text-center rounded border">
+                                            <input type="radio" name="payment" value="check" class="me-1"/> Check / Cash</label></div>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-primary-srrp w-100 py-2 fw-bold">
+                                    <i class="bi bi-heart-fill me-2"></i>Proceed to Donate
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="col-lg-5">
+                        <div class="donate-impact-card p-4 h-100">
+                            <h5 class="fw-bold mb-3">Your Donation Impact</h5>
+                            <div th:each="opt : ${generalOptions}" class="impact-item d-flex align-items-start gap-3 mb-3 p-3 rounded">
+                                <span class="fs-4" th:text="${opt.emoji}">🪔</span>
+                                <div>
+                                    <div class="fw-semibold small" th:text="${opt.name}">Seva Name</div>
+                                    <div class="text-muted" style="font-size:.8rem" th:text="${opt.description}">Description</div>
+                                    <div class="fw-bold text-warning mt-1" th:text="'$' + ${opt.amount}">$51</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sponsor a Seva -->
+            <div class="tab-pane fade" id="seva">
+                <div class="row g-4">
+                    <div th:each="opt : ${generalOptions}" class="col-sm-6 col-lg-4">
+                        <div class="service-card h-100 p-4 text-center">
+                            <div class="service-icon" th:text="${opt.emoji}">🪔</div>
+                            <h5 class="fw-bold mt-3" th:text="${opt.name}">Seva Name</h5>
+                            <p class="text-muted small" th:text="${opt.description}">Description</p>
+                            <div class="price-badge my-3" th:text="'$' + ${opt.amount}">$51</div>
+                            <form th:action="@{/donate/seva}" method="post">
+                                <input type="hidden" name="sevaId" th:value="${opt.id}"/>
+                                <input type="hidden" name="amount" th:value="${opt.amount}"/>
+                                <button type="submit" class="btn btn-sm btn-primary-srrp px-4">Sponsor Now</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recurring Donation -->
+            <div class="tab-pane fade" id="recurring">
+                <div class="row justify-content-center">
+                    <div class="col-lg-6">
+                        <div class="auth-card p-4">
+                            <h5 class="fw-bold mb-4"><i class="bi bi-arrow-repeat text-warning me-2"></i>Set Up Recurring Donation</h5>
+                            <form th:action="@{/donate/general}" method="post">
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold">Frequency</label>
+                                    <div class="d-flex gap-2">
+                                        <label class="payment-option-label flex-fill p-2 text-center rounded border">
+                                            <input type="radio" name="freq" value="monthly" checked class="me-1"/>Monthly</label>
+                                        <label class="payment-option-label flex-fill p-2 text-center rounded border">
+                                            <input type="radio" name="freq" value="quarterly" class="me-1"/>Quarterly</label>
+                                        <label class="payment-option-label flex-fill p-2 text-center rounded border">
+                                            <input type="radio" name="freq" value="annual" class="me-1"/>Yearly</label>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold">Monthly Amount</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-warning fw-bold">$</span>
+                                        <input type="number" name="amount" class="form-control srrp-input" placeholder="10" min="5"/>
+                                    </div>
+                                </div>
+                                <div class="row g-3 mb-3">
+                                    <div class="col-sm-6">
+                                        <label class="form-label fw-semibold">Full Name</label>
+                                        <input type="text" class="form-control srrp-input" placeholder="Your name"/>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <label class="form-label fw-semibold">Email</label>
+                                        <input type="email" class="form-control srrp-input" placeholder="your@email.com"/>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-primary-srrp w-100 py-2 fw-bold">
+                                    <i class="bi bi-arrow-repeat me-2"></i>Start Recurring Donation
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+document.querySelectorAll('.donate-amount-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+        document.querySelectorAll('.donate-amount-btn').forEach(b => b.classList.remove('btn-warning'));
+        btn.classList.add('btn-warning');
+        const match = btn.textContent.match(/\d+/);
+        if (match) document.getElementById('customAmt').value = match[0];
+    });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title th:text="${pageTitle}">SRRP Portal</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"/>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" th:href="@{/css/devotional.css}"/>
+</head>
+<body>
+
+<div th:replace="~{fragments/navbar :: topbar}"></div>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<!-- ===== HERO ===== -->
+<section class="hero-section d-flex align-items-center">
+    <div class="hero-overlay"></div>
+    <div class="container position-relative z-1 text-center text-white py-5">
+        <p class="hero-mantra">ॐ श्री राम जय राम जय जय राम ॐ</p>
+        <h1 class="hero-title">Sri RajaRajeshwari Peetham</h1>
+        <p class="hero-subtitle">
+            A sacred sanctuary in Sterling, Virginia — where devotion, seva, and community unite.<br/>
+            Walk the path of dharma, one prayer at a time.
+        </p>
+        <div class="d-flex flex-wrap justify-content-center gap-3 mt-4">
+            <a th:href="@{/darshan}" class="btn btn-hero-primary btn-lg px-4">
+                <i class="bi bi-calendar-check me-2"></i>Book Darshan
+            </a>
+            <a th:href="@{/events}" class="btn btn-hero-outline btn-lg px-4">
+                <i class="bi bi-calendar3 me-2"></i>View Events
+            </a>
+            <a th:href="@{/donate}" class="btn btn-hero-primary btn-lg px-4">
+                <i class="bi bi-heart-fill me-2"></i>Donate
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ===== MARQUEE ===== -->
+<div class="marquee-bar py-2">
+    <div class="container-fluid px-4">
+        <div class="d-flex align-items-center gap-3">
+            <span class="badge bg-warning text-dark px-3 py-2 flex-shrink-0 fw-bold">
+                <i class="bi bi-megaphone-fill me-1"></i>NOTICE
+            </span>
+            <div class="overflow-hidden flex-fill">
+                <span class="marquee-text">
+                    &nbsp;&nbsp;🪔 Sri Rama Navami Mahotsav – May 15–20 | Register Now &nbsp;|&nbsp;
+                    🌸 Special Abhishekam every Monday 6 AM &nbsp;|&nbsp;
+                    🍚 Free Annadanam on every Ekadashi &nbsp;|&nbsp;
+                    📿 Veda Pathashala – Enroll before June 1st &nbsp;|&nbsp;
+                    🔔 Brahmotsavam 2026 – August 1–8 | Save the Date &nbsp;|&nbsp;
+                    📞 Priest Services: +1 (571) 318-5959 &nbsp;&nbsp;
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===== QUICK ACTIONS ===== -->
+<section class="quick-actions py-4 bg-white">
+    <div class="container-fluid px-4">
+        <div class="row g-3">
+            <div class="col-6 col-md-4 col-lg-2">
+                <a th:href="@{/darshan}" class="quick-action-tile">
+                    <div class="qa-icon">📅</div>
+                    <div class="qa-label">Book Darshan</div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-2">
+                <a th:href="@{/pooja}" class="quick-action-tile">
+                    <div class="qa-icon">🪔</div>
+                    <div class="qa-label">Book Pooja</div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-2">
+                <a th:href="@{/priest}" class="quick-action-tile">
+                    <div class="qa-icon">🙏</div>
+                    <div class="qa-label">Priest Service</div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-2">
+                <a th:href="@{/services}" class="quick-action-tile">
+                    <div class="qa-icon">🛕</div>
+                    <div class="qa-label">Deities &amp; Seva</div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-2">
+                <a th:href="@{/donate}" class="quick-action-tile">
+                    <div class="qa-icon">❤️</div>
+                    <div class="qa-label">Donate</div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-2">
+                <a th:href="@{/calendar}" class="quick-action-tile">
+                    <div class="qa-icon">🗓️</div>
+                    <div class="qa-label">Temple Calendar</div>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== LIVE STREAMING ===== -->
+<section class="live-section py-5 bg-light">
+    <div class="container-fluid px-4">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-7">
+                <div class="live-embed-wrapper">
+                    <div class="ratio ratio-16x9">
+                        <iframe th:src="@{'https://www.youtube.com/embed/' + ${youtubeEmbedId} + '?rel=0'}"
+                                title="SRRP Temple Live Stream"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                allowfullscreen></iframe>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <span class="section-badge"><i class="bi bi-broadcast me-1"></i>Live &amp; On-Demand</span>
+                <h2 class="section-title mt-2">Watch Temple Live Stream</h2>
+                <p class="text-muted">
+                    Can't visit us in person? Join our live darshan and devotional programs from anywhere
+                    in the world. We stream daily abhishekams, special poojas, and spiritual discourses
+                    on our YouTube channel.
+                </p>
+                <ul class="list-unstyled mt-3">
+                    <li class="mb-2"><i class="bi bi-play-circle-fill text-warning me-2"></i>Daily Morning Abhishekam – 6:00 AM ET</li>
+                    <li class="mb-2"><i class="bi bi-play-circle-fill text-warning me-2"></i>Evening Harathi – 7:00 PM ET</li>
+                    <li class="mb-2"><i class="bi bi-play-circle-fill text-warning me-2"></i>Weekend Pravachanam – Sunday 5:00 PM ET</li>
+                    <li><i class="bi bi-play-circle-fill text-warning me-2"></i>All Festival Celebrations – Full Coverage</li>
+                </ul>
+                <a href="https://www.youtube.com/@SRRPTemple" target="_blank" class="btn btn-primary-srrp mt-3 px-4">
+                    <i class="bi bi-youtube me-2"></i>Subscribe on YouTube
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== TODAY'S SCHEDULE ===== -->
+<section class="schedule-section py-5" style="background:var(--srrp-cream)">
+    <div class="container-fluid px-4">
+        <div class="text-center mb-4">
+            <span class="section-badge">Today's Seva</span>
+            <h2 class="section-title mt-2">Daily Temple Schedule</h2>
+        </div>
+        <div class="row g-3 justify-content-center">
+            <div class="col-md-10 col-lg-8">
+                <div class="schedule-card p-4">
+                    <div class="row g-0">
+                        <div class="col-12 col-md-6 pe-md-4 border-end-md">
+                            <h6 class="timings-header text-center pb-2 mb-3">
+                                <i class="bi bi-sunrise-fill me-2"></i>Morning Seva
+                            </h6>
+                            <div class="schedule-row"><span>Suprabhatam</span><strong>5:30 AM</strong></div>
+                            <div class="schedule-row"><span>Abhishekam</span><strong>6:00 AM</strong></div>
+                            <div class="schedule-row"><span>Alankaram &amp; Naivedyam</span><strong>7:30 AM</strong></div>
+                            <div class="schedule-row"><span>Ashtothara Archana</span><strong>8:00 AM</strong></div>
+                            <div class="schedule-row"><span>Annadanam (Prasadam)</span><strong>12:00 PM</strong></div>
+                            <div class="schedule-row highlight"><span>Midday Rest (Closed)</span><strong>12:30 PM</strong></div>
+                        </div>
+                        <div class="col-12 col-md-6 ps-md-4 mt-4 mt-md-0">
+                            <h6 class="timings-header text-center pb-2 mb-3">
+                                <i class="bi bi-sunset-fill me-2"></i>Evening Seva
+                            </h6>
+                            <div class="schedule-row"><span>Gates Open</span><strong>4:00 PM</strong></div>
+                            <div class="schedule-row"><span>Sandhya Harathi</span><strong>4:30 PM</strong></div>
+                            <div class="schedule-row"><span>Vishesh Archana</span><strong>6:00 PM</strong></div>
+                            <div class="schedule-row"><span>Ekanta Seva / Aarti</span><strong>7:30 PM</strong></div>
+                            <div class="schedule-row"><span>Shayan Seva</span><strong>8:00 PM</strong></div>
+                            <div class="schedule-row highlight"><span>Gates Close</span><strong>8:30 PM</strong></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== UPCOMING EVENTS ===== -->
+<section class="events-section py-5">
+    <div class="container-fluid px-4">
+        <div class="d-flex justify-content-between align-items-end mb-4 flex-wrap gap-2">
+            <div>
+                <span class="section-badge">Sacred Calendar</span>
+                <h2 class="section-title mt-2 mb-0">Upcoming Events &amp; Festivals</h2>
+            </div>
+            <a th:href="@{/events}" class="btn btn-outline-warning rounded-pill px-4">
+                View All <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+        </div>
+        <div class="row g-4">
+            <div th:each="event : ${upcomingEvents}" class="col-md-6 col-lg-4">
+                <div class="event-card p-4 h-100">
+                    <div class="d-flex align-items-start gap-3">
+                        <div class="event-date-badge">
+                            <span class="event-day" th:text="${event.day}">15</span>
+                            <span class="event-month" th:text="${event.month}">MAY</span>
+                        </div>
+                        <div class="flex-fill">
+                            <span class="badge bg-warning text-dark mb-1 small" th:text="${event.category}">Festival</span>
+                            <h6 class="fw-bold mb-1" th:text="${event.title}">Event Title</h6>
+                            <p class="text-muted small mb-2" th:text="${event.description}">Description</p>
+                            <div class="d-flex align-items-center gap-2 text-muted small mb-2">
+                                <i class="bi bi-geo-alt-fill text-warning"></i>
+                                <span th:text="${event.location}">Location</span>
+                            </div>
+                            <a th:href="@{/events/{id}(id=${event.id})}" class="btn btn-sm btn-outline-warning">
+                                Details <i class="bi bi-arrow-right ms-1"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== SERVICES HIGHLIGHT ===== -->
+<section class="services-highlight py-5" style="background:var(--srrp-cream)">
+    <div class="container-fluid px-4">
+        <div class="text-center mb-5">
+            <span class="section-badge">Seva &amp; Worship</span>
+            <h2 class="section-title mt-2">Our Devotional Services</h2>
+        </div>
+        <div class="row g-4">
+            <div class="col-sm-6 col-lg-3">
+                <div class="service-card h-100 text-center p-4">
+                    <div class="service-icon">🪔</div>
+                    <h5 class="fw-bold mt-3">Abhishekam</h5>
+                    <p class="text-muted small">Daily sacred bathing ceremony with Panchamruta invoking divine blessings.</p>
+                    <a th:href="@{/services}" class="btn btn-sm btn-outline-warning mt-2">Book Now</a>
+                </div>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+                <div class="service-card h-100 text-center p-4">
+                    <div class="service-icon">🔥</div>
+                    <h5 class="fw-bold mt-3">Homam &amp; Yagnam</h5>
+                    <p class="text-muted small">Sacred fire rituals for health, prosperity, and removal of obstacles.</p>
+                    <a th:href="@{/pooja}" class="btn btn-sm btn-outline-warning mt-2">Book Now</a>
+                </div>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+                <div class="service-card h-100 text-center p-4">
+                    <div class="service-icon">🙏</div>
+                    <h5 class="fw-bold mt-3">Priest Services</h5>
+                    <p class="text-muted small">Request a priest for home poojas, gruhapravesham, vivaha, and more.</p>
+                    <a th:href="@{/priest}" class="btn btn-sm btn-outline-warning mt-2">Request Now</a>
+                </div>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+                <div class="service-card h-100 text-center p-4">
+                    <div class="service-icon">🍚</div>
+                    <h5 class="fw-bold mt-3">Annadanam</h5>
+                    <p class="text-muted small">Free prasadam for all devotees daily. Sponsor to earn divine blessings.</p>
+                    <a th:href="@{/donate}" class="btn btn-sm btn-outline-warning mt-2">Sponsor</a>
+                </div>
+            </div>
+        </div>
+        <div class="text-center mt-4">
+            <a th:href="@{/services}" class="btn btn-primary-srrp px-4">
+                View All Services <i class="bi bi-arrow-right ms-2"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ===== STATS ===== -->
+<section class="stats-section py-5">
+    <div class="container-fluid px-4">
+        <div class="row g-3 text-center">
+            <div class="col-6 col-md-3">
+                <div class="stat-card p-3">
+                    <div class="stat-icon"><i class="bi bi-people-fill"></i></div>
+                    <h3 class="stat-number">10,000+</h3>
+                    <p class="stat-label mb-0">Devotees Served</p>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="stat-card p-3">
+                    <div class="stat-icon"><i class="bi bi-calendar-check-fill"></i></div>
+                    <h3 class="stat-number">365</h3>
+                    <p class="stat-label mb-0">Days of Seva</p>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="stat-card p-3">
+                    <div class="stat-icon"><i class="bi bi-flower3"></i></div>
+                    <h3 class="stat-number">100+</h3>
+                    <p class="stat-label mb-0">Events Per Year</p>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="stat-card p-3">
+                    <div class="stat-icon"><i class="bi bi-heart-fill"></i></div>
+                    <h3 class="stat-number">15+</h3>
+                    <p class="stat-label mb-0">Years of Service</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== DONATE CTA ===== -->
+<section class="donation-section py-5 text-white text-center">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-7">
+                <h2 class="display-6 fw-bold mb-3">Support Our Sacred Mission</h2>
+                <p class="lead mb-4 opacity-90">
+                    Your generous contribution helps us run free Annadanam daily, maintain the temple, and
+                    educate the next generation in Vedic traditions.
+                </p>
+                <div class="d-flex flex-wrap justify-content-center gap-3">
+                    <a th:href="@{/donate}" class="btn btn-light btn-lg px-4 fw-semibold text-danger">
+                        <i class="bi bi-heart-fill me-2"></i>Donate Now
+                    </a>
+                    <a th:href="@{/volunteer}" class="btn btn-outline-light btn-lg px-4">
+                        <i class="bi bi-people-fill me-2"></i>Volunteer
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script th:src="@{/js/devotional.js}"></script>
+</body>
+</html>

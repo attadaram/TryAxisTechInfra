@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title th:text="${pageTitle}">Priest Services – SRRP</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"/>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" th:href="@{/css/devotional.css}"/>
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: topbar}"></div>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<div class="page-header">
+    <div class="container-fluid px-4">
+        <h1 class="page-header-title">Priest Services</h1>
+        <nav aria-label="breadcrumb"><ol class="breadcrumb mb-0">
+            <li class="breadcrumb-item"><a th:href="@{/}" class="text-warning">Home</a></li>
+            <li class="breadcrumb-item active text-white-50">Priest Services</li>
+        </ol></nav>
+    </div>
+</div>
+
+<div th:if="${submitted}" class="alert alert-success alert-dismissible fade show m-0 rounded-0 text-center" role="alert">
+    <i class="bi bi-check-circle-fill me-2"></i>
+    <strong>Request Submitted!</strong> Our team will review your request and contact you within 24–48 hours.
+    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+</div>
+
+<section class="py-5" style="background:var(--srrp-cream)">
+    <div class="container-fluid px-4">
+        <div class="row g-5">
+            <div class="col-lg-7">
+                <span class="section-badge mb-2 d-inline-block">Request a Priest</span>
+                <h2 class="section-title mb-3">Priest Services for Your Home &amp; Events</h2>
+                <p class="text-muted mb-4">
+                    Our experienced and knowledgeable temple priests are available for all types of Vedic
+                    ceremonies, home poojas, and special occasions. Fill out the form below and we will
+                    confirm availability and provide all details.
+                </p>
+
+                <div class="row g-3 mb-4">
+                    <div class="col-6"><div class="priest-feature-box p-3 text-center">
+                        <div class="fs-3 mb-1">🏠</div><small class="fw-semibold">Home Poojas</small>
+                    </div></div>
+                    <div class="col-6"><div class="priest-feature-box p-3 text-center">
+                        <div class="fs-3 mb-1">💍</div><small class="fw-semibold">Marriages (Vivaha)</small>
+                    </div></div>
+                    <div class="col-6"><div class="priest-feature-box p-3 text-center">
+                        <div class="fs-3 mb-1">🏡</div><small class="fw-semibold">Gruhapravesham</small>
+                    </div></div>
+                    <div class="col-6"><div class="priest-feature-box p-3 text-center">
+                        <div class="fs-3 mb-1">🍼</div><small class="fw-semibold">Naamkaran &amp; More</small>
+                    </div></div>
+                </div>
+
+                <div class="alert border-warning" style="background:#fff8e1">
+                    <i class="bi bi-info-circle-fill text-warning me-2"></i>
+                    <strong>How it works:</strong> Submit your request → Our admin reviews availability →
+                    You receive an email confirmation with details and payment link within 24–48 hrs.
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="auth-card p-4">
+                    <h5 class="fw-bold mb-4"><i class="bi bi-person-badge text-warning me-2"></i>Submit Priest Service Request</h5>
+                    <form th:action="@{/priest/request}" method="post">
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Type of Service *</label>
+                            <select class="form-select srrp-input" name="serviceType" required>
+                                <option value="">-- Select Service --</option>
+                                <option th:each="svc : ${serviceTypes}" th:value="${svc}" th:text="${svc}">Service</option>
+                            </select>
+                        </div>
+                        <div class="row g-3 mb-3">
+                            <div class="col-sm-6">
+                                <label class="form-label fw-semibold">Devotee Name *</label>
+                                <input type="text" name="name" class="form-control srrp-input" placeholder="Full name" required/>
+                            </div>
+                            <div class="col-sm-6">
+                                <label class="form-label fw-semibold">Gothram</label>
+                                <input type="text" name="gothram" class="form-control srrp-input" placeholder="e.g. Bharadwaja"/>
+                            </div>
+                        </div>
+                        <div class="row g-3 mb-3">
+                            <div class="col-sm-6">
+                                <label class="form-label fw-semibold">Nakshatram</label>
+                                <select class="form-select srrp-input" name="nakshatram">
+                                    <option value="">-- Select --</option>
+                                    <option th:each="n : ${nakshatrams}" th:value="${n}" th:text="${n}">Nakshatra</option>
+                                </select>
+                            </div>
+                            <div class="col-sm-6">
+                                <label class="form-label fw-semibold">Preferred Date *</label>
+                                <input type="date" name="date" class="form-control srrp-input" required/>
+                            </div>
+                        </div>
+                        <div class="row g-3 mb-3">
+                            <div class="col-sm-6">
+                                <label class="form-label fw-semibold">Preferred Time</label>
+                                <input type="time" name="time" class="form-control srrp-input"/>
+                            </div>
+                            <div class="col-sm-6">
+                                <label class="form-label fw-semibold">Phone *</label>
+                                <input type="tel" name="phone" class="form-control srrp-input" placeholder="+1 (xxx) xxx-xxxx" required/>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Email *</label>
+                            <input type="email" name="email" class="form-control srrp-input" placeholder="your@email.com" required/>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Address (if home pooja)</label>
+                            <textarea name="address" class="form-control srrp-input" rows="2" placeholder="Full address..."></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Family Details / Special Instructions</label>
+                            <textarea name="notes" class="form-control srrp-input" rows="2" placeholder="Family members, specific requirements..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary-srrp w-100 py-2 fw-bold">
+                            <i class="bi bi-send me-2"></i>Submit Request
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<footer th:fragment="footer" class="srrp-footer pt-5 pb-3 text-white">
+    <div class="container-fluid px-4">
+        <div class="row g-4 mb-4">
+
+            <!-- Brand -->
+            <div class="col-md-3">
+                <h5 class="footer-brand mb-3"><span class="brand-om">ॐ</span> SRRP Portal</h5>
+                <p class="footer-text small">
+                    Sri RajaRajeshwari Peetham is a divine sanctuary in Northern Virginia dedicated to spreading
+                    the teachings of Lord Rama and serving humanity through devotion and selfless service.
+                </p>
+                <p class="footer-mantra mb-2">"सर्वे भवन्तु सुखिनः सर्वे सन्तु निरामयाः"</p>
+                <div class="d-flex gap-2 mt-3">
+                    <a href="#" class="footer-social-btn"><i class="bi bi-facebook"></i></a>
+                    <a href="#" class="footer-social-btn"><i class="bi bi-youtube"></i></a>
+                    <a href="#" class="footer-social-btn"><i class="bi bi-whatsapp"></i></a>
+                    <a href="#" class="footer-social-btn"><i class="bi bi-instagram"></i></a>
+                </div>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="col-6 col-md-2">
+                <h6 class="footer-heading">Quick Links</h6>
+                <ul class="list-unstyled footer-links">
+                    <li><a th:href="@{/}">Home</a></li>
+                    <li><a th:href="@{/about}">About Us</a></li>
+                    <li><a th:href="@{/events}">Events</a></li>
+                    <li><a th:href="@{/calendar}">Calendar</a></li>
+                    <li><a th:href="@{/gallery}">Gallery</a></li>
+                    <li><a th:href="@{/contact}">Contact</a></li>
+                </ul>
+            </div>
+
+            <!-- Services -->
+            <div class="col-6 col-md-2">
+                <h6 class="footer-heading">Our Services</h6>
+                <ul class="list-unstyled footer-links">
+                    <li><a th:href="@{/services}">Deities &amp; Seva</a></li>
+                    <li><a th:href="@{/pooja}">Pooja Booking</a></li>
+                    <li><a th:href="@{/priest}">Priest Services</a></li>
+                    <li><a th:href="@{/darshan}">Darshan Booking</a></li>
+                    <li><a th:href="@{/donate}">Donations</a></li>
+                    <li><a th:href="@{/hundi}">Hundi</a></li>
+                </ul>
+            </div>
+
+            <!-- Community -->
+            <div class="col-6 col-md-2">
+                <h6 class="footer-heading">Community</h6>
+                <ul class="list-unstyled footer-links">
+                    <li><a th:href="@{/volunteer}">Volunteer</a></li>
+                    <li><a th:href="@{/youth}">Youth Programs</a></li>
+                    <li><a th:href="@{/devotee/register}">Become a Devotee</a></li>
+                    <li><a th:href="@{/devotee/login}">Devotee Login</a></li>
+                </ul>
+            </div>
+
+            <!-- Contact + Newsletter -->
+            <div class="col-md-3">
+                <h6 class="footer-heading">Contact Us</h6>
+                <p class="footer-text small mb-1"><i class="bi bi-geo-alt-fill text-warning me-1"></i>
+                    21030 Southbank St, Sterling, VA 20165</p>
+                <p class="footer-text small mb-1"><i class="bi bi-telephone-fill text-warning me-1"></i>
+                    +1 (571) 318-5959</p>
+                <p class="footer-text small mb-3"><i class="bi bi-envelope-fill text-warning me-1"></i>
+                    info@srrptemple.org</p>
+                <h6 class="footer-heading mt-3">Newsletter</h6>
+                <form class="d-flex gap-2" onsubmit="return false;">
+                    <input type="email" class="form-control form-control-sm bg-dark text-white border-secondary"
+                           placeholder="Your email"/>
+                    <button type="submit" class="btn btn-warning btn-sm px-3 fw-bold">
+                        <i class="bi bi-send-fill"></i>
+                    </button>
+                </form>
+            </div>
+
+        </div>
+
+        <hr class="border-secondary"/>
+        <div class="row align-items-center">
+            <div class="col-md-6 text-center text-md-start">
+                <small class="footer-text">
+                    &copy; 2026 Sri RajaRajeshwari Peetham, Sterling VA. All rights reserved.
+                </small>
+            </div>
+            <div class="col-md-6 text-center text-md-end mt-2 mt-md-0">
+                <small class="footer-text">
+                    <i class="bi bi-heart-fill text-warning me-1"></i>
+                    Built with devotion &nbsp;|&nbsp; Powered by Spring Boot
+                </small>
+            </div>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>

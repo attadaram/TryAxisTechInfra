@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title th:text="${pageTitle}">Pooja Booking – SRRP</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"/>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" th:href="@{/css/devotional.css}"/>
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: topbar}"></div>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<div class="page-header">
+    <div class="container-fluid px-4">
+        <h1 class="page-header-title">Pooja &amp; Homam Booking</h1>
+        <nav aria-label="breadcrumb"><ol class="breadcrumb mb-0">
+            <li class="breadcrumb-item"><a th:href="@{/}" class="text-warning">Home</a></li>
+            <li class="breadcrumb-item active text-white-50">Pooja Booking</li>
+        </ol></nav>
+    </div>
+</div>
+
+<div th:if="${booked}" class="alert alert-success alert-dismissible fade show m-0 rounded-0 text-center" role="alert">
+    <i class="bi bi-check-circle-fill me-2"></i>
+    <strong>Pooja Booking Confirmed!</strong> You will receive a confirmation email shortly.
+    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+</div>
+
+<section class="py-5" style="background:var(--srrp-cream)">
+    <div class="container-fluid px-4">
+
+        <!-- Pooja Categories Accordion -->
+        <div class="accordion srrp-accordion" id="poojaAccordion">
+            <div th:each="entry, iter : ${poojaByType}" class="accordion-item border-0 mb-3 rounded">
+                <h2 class="accordion-header">
+                    <button class="accordion-button srrp-accordion-btn"
+                            th:classappend="${!iter.first} ? ' collapsed'"
+                            type="button" data-bs-toggle="collapse"
+                            th:attr="data-bs-target='#section' + ${iter.index}">
+                        <span class="me-2 fs-5">
+                            <span th:switch="${entry.key}">
+                                <span th:case="'Homam'">🔥</span>
+                                <span th:case="'Abhishekam'">🪔</span>
+                                <span th:case="*">🌸</span>
+                            </span>
+                        </span>
+                        <span th:text="${entry.key}">Homam</span>
+                    </button>
+                </h2>
+                <div th:id="'section' + ${iter.index}"
+                     th:classappend="${iter.first} ? ' show'"
+                     class="accordion-collapse collapse" data-bs-parent="#poojaAccordion">
+                    <div class="accordion-body bg-white">
+                        <div class="row g-4">
+                            <div th:each="pooja : ${entry.value}" class="col-md-6 col-lg-4">
+                                <div class="pooja-card h-100 p-4" th:attr="data-id=${pooja.id}">
+                                    <div class="d-flex justify-content-between align-items-start">
+                                        <span class="service-icon" th:text="${pooja.emoji}">🔥</span>
+                                        <span class="price-badge" th:text="'$' + ${pooja.price}">$1001</span>
+                                    </div>
+                                    <h6 class="fw-bold mt-2 mb-1" th:text="${pooja.name}">Pooja Name</h6>
+                                    <p class="text-muted small mb-2" th:text="${pooja.description}">Description</p>
+                                    <div class="d-flex gap-3 text-muted small mb-2">
+                                        <span><i class="bi bi-clock me-1"></i><span th:text="${pooja.duration}">2 hrs</span></span>
+                                        <span><i class="bi bi-person-fill me-1"></i><span th:text="${pooja.priestsNeeded} + ' Priest(s)'">1 Priest(s)</span></span>
+                                    </div>
+                                    <div class="mb-3">
+                                        <small class="text-muted fw-semibold">Includes:</small>
+                                        <ul class="list-unstyled mt-1 mb-0">
+                                            <li th:each="inc : ${pooja.includes}" class="small text-muted">
+                                                <i class="bi bi-check-circle-fill text-warning me-1"></i><span th:text="${inc}">Item</span>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                    <button class="btn btn-sm btn-primary-srrp w-100 book-pooja-btn"
+                                            th:attr="data-id=${pooja.id}, data-name=${pooja.name}, data-price=${pooja.price}">
+                                        <i class="bi bi-calendar-check me-1"></i>Book This Pooja
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Booking Modal -->
+<div class="modal fade" id="bookingModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header" style="background:var(--srrp-maroon);color:#fff">
+                <h5 class="modal-title fw-bold"><i class="bi bi-calendar-check me-2"></i>Book Pooja</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body p-4">
+                <div class="alert alert-warning">
+                    <strong>Booking: </strong><span id="selectedPooja">Pooja Name</span>
+                    <span class="ms-2 badge bg-warning text-dark" id="selectedPrice">$0</span>
+                </div>
+                <form th:action="@{/pooja/book}" method="post">
+                    <input type="hidden" name="poojaId" id="poojaIdInput"/>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Devotee Name *</label>
+                            <input type="text" name="name" class="form-control srrp-input" placeholder="Full name" required/>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Gothram</label>
+                            <input type="text" name="gothram" class="form-control srrp-input" placeholder="e.g. Bharadwaja"/>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Nakshatram (Star)</label>
+                            <input type="text" name="star" class="form-control srrp-input" placeholder="e.g. Rohini"/>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Email *</label>
+                            <input type="email" name="email" class="form-control srrp-input" placeholder="your@email.com" required/>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Phone *</label>
+                            <input type="tel" name="phone" class="form-control srrp-input" placeholder="+1 (xxx) xxx-xxxx" required/>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Preferred Date *</label>
+                            <input type="date" name="date" class="form-control srrp-input" required/>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-semibold">Family Members</label>
+                            <textarea name="familyMembers" class="form-control srrp-input" rows="2"
+                                      placeholder="Name | Gothram | Nakshatram (one per line for each family member)"></textarea>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-semibold">Payment Method</label>
+                            <select name="payment" class="form-select srrp-input">
+                                <option>PayPal</option><option>Credit Card</option>
+                                <option>Zelle</option><option>Check / Cash at Temple</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary-srrp w-100 py-2 fw-bold mt-4">
+                        <i class="bi bi-shield-check me-2"></i>Confirm Pooja Booking
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+document.querySelectorAll('.book-pooja-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+        document.getElementById('selectedPooja').textContent = btn.dataset.name;
+        document.getElementById('selectedPrice').textContent = '$' + btn.dataset.price;
+        document.getElementById('poojaIdInput').value = btn.dataset.id;
+        new bootstrap.Modal(document.getElementById('bookingModal')).show();
+    });
+});
+</script>
+</body>
+</html>

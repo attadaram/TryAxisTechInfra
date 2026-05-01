@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title th:text="${pageTitle}">About – SRRP</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"/>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" th:href="@{/css/devotional.css}"/>
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: topbar}"></div>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<div class="page-header">
+    <div class="container-fluid px-4">
+        <h1 class="page-header-title">About SRRP</h1>
+        <nav aria-label="breadcrumb"><ol class="breadcrumb mb-0">
+            <li class="breadcrumb-item"><a th:href="@{/}" class="text-warning">Home</a></li>
+            <li class="breadcrumb-item active text-white-50">About</li>
+        </ol></nav>
+    </div>
+</div>
+<section class="py-5" style="background:var(--srrp-cream)">
+    <div class="container-fluid px-4">
+        <div class="row g-5 align-items-center mb-5">
+            <div class="col-lg-6">
+                <div class="about-placeholder-img d-flex align-items-center justify-content-center rounded-3">
+                    <div class="text-center text-white"><div class="display-1">🛕</div><p class="fs-4 fw-semibold mt-2">Sri RajaRajeshwari Peetham</p><p class="opacity-75">Sterling, Virginia</p></div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <span class="section-badge">Our Story</span>
+                <h2 class="section-title mt-2 mb-3">Sri RajaRajeshwari Peetham – Sterling, VA</h2>
+                <p class="text-muted">Sri RajaRajeshwari Peetham (SRRP) is a revered Shakti temple and spiritual institution located in Sterling, Virginia, dedicated to Goddess Sri RajaRajeshwari and serving the Telugu and South Indian community of the National Capital Region.</p>
+                <p class="text-muted">Founded with the divine purpose of establishing a spiritual home away from home, SRRP provides a sacred space for worship, cultural preservation, Vedic education, and community service.</p>
+                <p class="text-muted">We are guided by the timeless values of Sanathana Dharma — truth, righteousness, compassion, and selfless service — as embodied in the life of Lord Sri Rama.</p>
+                <div class="row g-3 mt-2">
+                    <div class="col-6"><div class="about-feature d-flex align-items-start gap-2"><i class="bi bi-check-circle-fill text-warning fs-5"></i><span>Daily Vedic Rituals</span></div></div>
+                    <div class="col-6"><div class="about-feature d-flex align-items-start gap-2"><i class="bi bi-check-circle-fill text-warning fs-5"></i><span>Spiritual Discourses</span></div></div>
+                    <div class="col-6"><div class="about-feature d-flex align-items-start gap-2"><i class="bi bi-check-circle-fill text-warning fs-5"></i><span>Free Annadanam Daily</span></div></div>
+                    <div class="col-6"><div class="about-feature d-flex align-items-start gap-2"><i class="bi bi-check-circle-fill text-warning fs-5"></i><span>Veda Pathashala</span></div></div>
+                    <div class="col-6"><div class="about-feature d-flex align-items-start gap-2"><i class="bi bi-check-circle-fill text-warning fs-5"></i><span>Community Events</span></div></div>
+                    <div class="col-6"><div class="about-feature d-flex align-items-start gap-2"><i class="bi bi-check-circle-fill text-warning fs-5"></i><span>Priest Services</span></div></div>
+                </div>
+            </div>
+        </div>
+        <!-- Mission / Vision -->
+        <div class="row g-4 mb-5">
+            <div class="col-md-4">
+                <div class="service-card h-100 p-4 text-center">
+                    <div class="service-icon">🎯</div>
+                    <h5 class="fw-bold mt-3">Our Mission</h5>
+                    <p class="text-muted small">To provide a sacred center for worship, promote Vedic education, serve the community through selfless seva, and preserve Telugu cultural heritage for future generations.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="service-card h-100 p-4 text-center">
+                    <div class="service-icon">👁️</div>
+                    <h5 class="fw-bold mt-3">Our Vision</h5>
+                    <p class="text-muted small">To build a vibrant spiritual community rooted in Sanathana Dharma where every devotee — regardless of age or background — feels welcomed, inspired, and connected.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="service-card h-100 p-4 text-center">
+                    <div class="service-icon">💎</div>
+                    <h5 class="fw-bold mt-3">Our Values</h5>
+                    <p class="text-muted small">Dharma (righteousness), Bhakti (devotion), Seva (selfless service), Satya (truth), Karuna (compassion) — these are the pillars upon which SRRP stands.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<div th:replace="~{fragments/footer :: footer}"></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
